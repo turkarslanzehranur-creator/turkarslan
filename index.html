@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zehra's Little World ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff7fa;color:#765568;
+ font-family:'Trebuchet MS',sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#fffafc;padding:17px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;box-shadow:0 3px 15px #e9b9ca50;
+}
+.logo{color:#ce8ba5;font-size:20px;font-weight:bold}
+button{
+ border:0;border-radius:25px;padding:11px 16px;
+ background:#f4dce6;color:#80576c;
+ cursor:pointer;font-weight:bold;transition:.2s;
+}
+button:hover{background:#e9b7ca;transform:scale(1.04)}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:clamp(30px,7vw,52px);color:#c7819d}
+.hero p{line-height:1.8}
+.flower{font-size:35px}
+.date{color:#c58ba3;font-size:14px}
+nav{
+ display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;padding:15px 10px 25px;
+}
+nav button.active{background:#ce91aa;color:white}
+main{max-width:900px;margin:auto;padding:0 18px 60px}
+.page{
+ display:none;background:white;padding:30px;
+ border-radius:25px;box-shadow:0 8px 25px #d9a5b51c;
+ animation:show .3s;
+}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+h2{color:#c6819e}
+p{line-height:1.9}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;margin-top:25px
+}
+.card{background:#fff2f6;padding:22px;border-radius:20px;text-align:center}
+.card span{font-size:32px}
+.time{background:#f9e8ee;padding:8px 15px;border-radius:20px;font-size:13px}
+textarea,input{
+ width:100%;padding:15px;border:1px solid #edccda;
+ border-radius:15px;background:#fffafd;color:#765568;
+ font:inherit;outline-color:#d995b0;
+}
+textarea{min-height:130px;resize:vertical}
+.save{background:#d895ae;color:white;margin-top:12px}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:17px}
+footer{text-align:center;padding:25px;color:#bd8da2}
+hr{border:0;border-top:1px solid #f4e2e9;margin:25px 0}
+.small{font-size:13px;color:#b18b9c}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">♡ Zehra's World</div>
+ <div>
+  <button onclick="share()">↗ Paylaş</button>
+  <button onclick="translatePage()" id="language">EN</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="flower">🌷 🌸 ♡</div>
+ <h1>Zehra Nur Türkarslan</h1>
+ <p id="welcome">Benim küçük dünyama hoş geldin!<br>
+ Günlük hayatım, okul anılarım ve güzel anlarım...</p>
+ <div class="date" id="date"></div>
+</section>
+
+<nav id="menu">
+ <button class="active" onclick="openPage('home',this)">♡ Ana Sayfa</button>
+ <button onclick="openPage('morning',this)">☀ Sabah</button>
+ <button onclick="openPage('noon',this)">🌼 Öğlen</button>
+ <button onclick="openPage('evening',this)">🌙 Akşam</button>
+ <button onclick="openPage('diary',this)">📖 Günlüğüm</button>
+ <button onclick="openPage('gallery',this)">📷 Anılarım</button>
+ <button onclick="openPage('about',this)">♡ Hakkımda</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+ <h2>Hoş geldin, benim dünyama! ♡</h2>
+ <p>Her gün yeni bir hikâye, yeni bir başlangıç... Burası benim hayatımdan küçük kesitlerin, anılarımın ve günlük rutinimin olduğu özel alanım.</p>
+ <div class="cards">
+  <div class="card"><span>☀️</span><h3>Sabah</h3><p>Güne nasıl başladım?</p><button onclick="go('morning')">İncele ♡</button></div>
+  <div class="card"><span>🌼</span><h3>Öğlen</h3><p>Günün ortasında neler yaptım?</p><button onclick="go('noon')">İncele ♡</button></div>
+  <div class="card"><span>🌙</span><h3>Akşam</h3><p>Günü nasıl tamamladım?</p><button onclick="go('evening')">İncele ♡</button></div>
+ </div>
+ <hr>
+ <p class="small">Bugünün güzel bir anı olması dileğiyle... ♡</p>
+</section>
+
+<section class="page" id="morning">
+ <span class="time">07.00 – 11.00</span>
+ <h2>☀️ Günaydın!</h2>
+ <p>Sabah uyandığımda önce kendime geliyorum. Yüzümü yıkıyor, kahvaltımı yapıyor ve güne hazırlanıyorum. Bazen sakin bir sabah geçiriyorum, bazen de okul veya günlük işlerim için erkenden yola çıkıyorum.</p>
+ <h3>Bugün sabah neler yaptım?</h3>
+ <textarea id="morningNote" placeholder="Sabah rutinini buraya yaz..."></textarea>
+ <button class="save" onclick="save('morningNote')">Kaydet ♡</button>
+</section>
+
+<section class="page" id="noon">
+ <span class="time">11.00 – 17.00</span>
+ <h2>🌼 Öğlen vakti</h2>
+ <p>Öğlen saatlerinde üniversite hayatım başlıyor. İstanbul Sabahattin Zaim Üniversitesi'nde Sosyal Hizmet bölümündeki derslerime giriyorum. Arkadaşlarımla vakit geçiriyor, derslerimi takip ediyor ve Sosyal Hizmet Kulübü çalışmalarına katılıyorum.</p>
+ <h3>Bugün öğlen neler yaptım?</h3>
+ <textarea id="noonNote" placeholder="Öğlen yaptıklarını buraya yaz..."></textarea>
+ <button class="save" onclick="save('noonNote')">Kaydet ♡</button>
+</section>
+
+<section class="page" id="evening">
+ <span class="time">17.00 – 23.00</span>
+ <h2>🌙 İyi akşamlar!</h2>
+ <p>Akşamları okuldan eve dönüyor, günün yorgunluğunu atıyorum. Bazen ödevlerimi yapıyor, bazen ailemle vakit geçiriyor, bazen de kendime zaman ayırıyorum. Yarın için küçük planlar yapmayı da ihmal etmiyorum.</p>
+ <h3>Bu akşam neler yaptım?</h3>
+ <textarea id="eveningNote" placeholder="Akşam rutinini buraya yaz..."></textarea>
+ <button class="save" onclick="save('eveningNote')">Kaydet ♡</button>
+</section>
+
+<section class="page" id="diary">
+ <h2>📖 Benim günlüğüm</h2>
+ <p>Bazen küçük bir an bile unutulmayacak bir hatıraya dönüşür. Bugün neler hissettim, neler yaşadım?</p>
+ <textarea id="diaryNote" placeholder="İçinden geçenleri buraya yaz..."></textarea>
+ <button class="save" onclick="save('diaryNote')">Günlüğüme kaydet ♡</button>
+ <hr>
+ <h3>Bugünkü notum</h3>
+ <p id="savedDiary" class="small">Henüz bir not eklemedin.</p>
+</section>
+
+<section class="page" id="gallery">
+ <h2>📷 Anı köşem</h2>
+ <p>En sevdiğim fotoğraflar ve güzel anılarım burada birikecek. Fotoğraf eklemek için aşağıdan görsel seçebilirsin.</p>
+ <input type="file" id="photos" accept="image/*" multiple>
+ <div class="gallery" id="photoGallery"></div>
+</section>
+
+<section class="page" id="about">
+ <h2>♡ Biraz da ben...</h2>
+ <p>Merhaba! Ben Zehra Nur Türkarslan. İstanbul'da yaşayan, üniversite hayatını, yeni yerler keşfetmeyi ve güzel anılar biriktirmeyi seven biriyim.</p>
+ <div class="cards">
+  <div class="card"><span>🎓</span><h3>Eğitimim</h3><p>İstanbul Sabahattin Zaim Üniversitesi<br>Sosyal Hizmet</p></div>
+  <div class="card"><span>🌷</span><h3>Sevdiklerim</h3><p>Arkadaşlarım, gezmek, fotoğraf çekmek ve yeni deneyimler.</p></div>
+  <div class="card"><span>✨</span><h3>Hayallerim</h3><p>Kendimi geliştirmek, başarılı olmak ve güzel bir gelecek kurmak.</p></div>
+ </div>
+</section>
+
+</main>
+
+<footer>Made with love ♡ Zehra Nur Türkarslan</footer>
+
+<script>
+document.getElementById('date').textContent=
+new Date().toLocaleDateString('tr-TR',{
+ weekday:'long',year:'numeric',month:'long',day:'numeric'
+});
+
+function openPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('#menu button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:180,behavior:'smooth'});
+}
+function go(id){
+ let buttons=document.querySelectorAll('#menu button');
+ let ids=['home','morning','noon','evening','diary','gallery','about'];
+ openPage(id,buttons[ids.indexOf(id)]);
+}
+function save(id){
+ try{
+ localStorage.setItem(id,document.getElementById(id).value);
+ if(id==='diaryNote')showDiary();
+ alert('Notun kaydedildi! ♡');
+ }catch(e){alert('Not kaydedilemedi.');}
+}
+['morningNote','noonNote','eveningNote','diaryNote'].forEach(id=>{
+ try{document.getElementById(id).value=localStorage.getItem(id)||'';}catch(e){}
+});
+function showDiary(){
+ document.getElementById('savedDiary').textContent=
+ localStorage.getItem('diaryNote')||'Henüz bir not eklemedin.';
+}
+showDiary();
+
+function share(){
+ if(navigator.share){
+  navigator.share({
+   title:"Zehra's Little World",
+   text:"Benim küçük dünyamı keşfet! ♡",
+   url:location.href
+  }).catch(()=>{});
+ }else{
+  navigator.clipboard.writeText(location.href)
+  .then(()=>alert('Site bağlantısı kopyalandı! ♡'))
+  .catch(()=>prompt('Site adresini kopyala:',location.href));
+ }
+}
+
+let english=false;
+function translatePage(){
+ english=!english;
+ document.getElementById('language').textContent=english?'TR':'EN';
+ const tr={
+ welcome:"Benim küçük dünyama hoş geldin!",
+ home:"♡ Ana Sayfa",morning:"☀ Sabah",noon:"🌼 Öğlen",
+ evening:"🌙 Akşam",diary:"📖 Günlüğüm",gallery:"📷 Anılarım",about:"♡ Hakkımda"
+ };
+ const en={
+ welcome:"Welcome to my little world!",
+ home:"♡ Home",morning:"☀ Morning",noon:"🌼 Afternoon",
+ evening:"🌙 Evening",diary:"📖 My Diary",gallery:"📷 Memories",about:"♡ About Me"
+ };
+ document.getElementById('welcome').innerHTML=english?en.welcome:tr.welcome;
+ document.querySelectorAll('#menu button').forEach((b,i)=>{
+ let ids=['home','morning','noon','evening','diary','gallery','about'];
+ b.textContent=(english?en:tr)[ids[i]];
+ });
+}
+document.getElementById('photos').addEventListener('change',function(){
+ const gallery=document.getElementById('photoGallery');
+ [...this.files].forEach(file=>{
+  const reader=new FileReader();
+  reader.onload=e=>{
+   const img=document.createElement('img');
+   img.src=e.target.result;
+   gallery.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+ });
+});
+</script>
+</body>
+</html>
